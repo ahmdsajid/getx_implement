@@ -40,7 +40,7 @@ class _MyHomeState extends State<MyHome> {
         
           ],),
             ),
-            Text(count.toString(),style: TextStyle(fontSize: 20),),
+            Text(count.toString(),style: TextStyle(fontSize: 30),),
             SizedBox(height: 10,),
             Container(
               height: 100,
