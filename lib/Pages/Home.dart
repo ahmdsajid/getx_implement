@@ -1,23 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/utils.dart';
+import 'package:getx_implement/Controller/countercontroller.dart';
 
-class MyHome extends StatefulWidget {
+class MyHome extends StatelessWidget {
   const MyHome({super.key});
 
   @override
-  State<MyHome> createState() => _MyHomeState();
-}
-
-class _MyHomeState extends State<MyHome> {
-  int count = 0;
-  @override
   Widget build(BuildContext context) {
+    Countercontroller countercontroller = Get.put(Countercontroller());
+    print("Restart");
     return Scaffold(
       backgroundColor: Colors.blueGrey,
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          setState(() {
-            count++;
-          });
+          countercontroller.increasevalue();
         },
         child: Text("ADD"),
       ),
@@ -32,7 +29,13 @@ class _MyHomeState extends State<MyHome> {
         
           ],),
             ),
-            SizedBox(height: 10,),
+            SizedBox(height: 10),
+            Obx(() => Text(
+                countercontroller.count.value.toString(),
+                style: TextStyle(fontSize: 30),
+              ),
+            ),
+            SizedBox(height: 10),
             Container(
               height: 100,
               color: Colors.white,
@@ -40,8 +43,7 @@ class _MyHomeState extends State<MyHome> {
         
           ],),
             ),
-            Text(count.toString(),style: TextStyle(fontSize: 30),),
-            SizedBox(height: 10,),
+            SizedBox(height: 10),
             Container(
               height: 100,
               color: Colors.white,
@@ -49,15 +51,6 @@ class _MyHomeState extends State<MyHome> {
         
           ],),
             ),
-            SizedBox(height: 10,),
-            Container(
-              height: 100,
-              color: Colors.white,
-              child: Row(children: [
-        
-          ],),
-            ),
-            
           ],
         ),
       ),
